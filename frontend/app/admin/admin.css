@@ -1,0 +1,50 @@
+.cms {
+  max-width: 980px;
+  margin: 40px auto;
+}
+.cms.narrow {
+  max-width: 450px;
+}
+.desk,
+.cms.narrow {
+  background: #efebdf;
+  padding: clamp(14px, 4vw, 48px);
+}
+.cms form {
+  margin: 18px 0;
+}
+.cms .row form {
+  margin: 0;
+}
+.cms input,
+.cms select,
+.cms textarea {
+  background: #fffdf7;
+  width: 100%;
+}
+.cms input[type="checkbox"] {
+  width: auto;
+}
+.cms .btn {
+  justify-self: start;
+}
+.cms details {
+  background: var(--paper);
+  padding: 16px;
+  margin: 10px 0;
+}
+.cms summary {
+  font-weight: bold;
+}
+.cms label {
+  min-width: 0;
+}
+.cms [role="status"] {
+  color: #963d19;
+}
+.cms .grid {
+  margin-top: 32px;
+}
+.cms p {
+  white-space: pre-wrap;
+}

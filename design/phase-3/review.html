@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>NAVA • Page design review</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #d9d9cf;
+      color: #f9f7ec;
+      font: 14px system-ui;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #24291f;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 3%;
+      flex-wrap: wrap;
+    }
+    b {
+      font: 23px Georgia;
+      letter-spacing: 5px;
+      margin-right: 12px;
+    }
+    select,
+    a {
+      font: inherit;
+      padding: 9px 12px;
+      border: 1px solid #878a7e;
+      border-radius: 4px;
+      background: #30362a;
+      color: inherit;
+      text-decoration: none;
+    }
+    a {
+      margin-left: auto;
+    }
+    main {
+      flex: 1;
+      position: relative;
+      margin: 16px;
+      min-height: 0;
+    }
+    iframe {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      border: 0;
+      transform-origin: top center;
+      box-shadow: 0 6px 24px #24291f22;
+      background: #fbf9f3;
+    }
+    @media (max-width: 600px) {
+      header {
+        gap: 6px;
+        padding: 10px;
+      }
+      b {
+        display: none;
+      }
+      select,
+      a {
+        padding: 7px 4px;
+        font-size: 12px;
+      }
+      main {
+        margin: 6px;
+      }
+    }
+  </style>
+  <header>
+    <b>NAVA</b
+    ><select aria-label="Page" id="route"></select
+    ><select id="device" aria-label="Viewport">
+      <option value="0">Fit window</option>
+      <option value="1440">Desktop · 1440</option>
+      <option value="768">Tablet · 768</option>
+      <option value="390">Phone · 390</option></select
+    ><a target="_blank" rel="noopener" href="index.html">Open ↗</a>
+  </header>
+  <main>
+    <iframe title="Persian shop prototype" src="index.html#home"></iframe>
+  </main>
+  <script>
+    const route = document.querySelector("#route"),
+      device = document.querySelector("#device"),
+      frame = document.querySelector("iframe"),
+      box = document.querySelector("main"),
+      link = document.querySelector("a");
+    const routes = {
+      home: "Home",
+      shop: "Shop",
+      collections: "Collections",
+      fluid: "Fluid",
+      geometry: "Geometry",
+      nature: "Nature",
+      type1: "Rings",
+      type2: "Necklaces",
+      type3: "Earrings",
+      p1: "Ring detail",
+      p2: "Pendant detail",
+      p3: "Earring detail",
+      p4: "Garden ring",
+      p5: "Star studs",
+      p6: "Crescent",
+      p7: "Signet",
+      p8: "Pearl",
+      p9: "Silver drops",
+      about: "Studio",
+      custom: "Commissions",
+      process: "Design process",
+      resize: "Alterations",
+      gallery: "Gallery",
+      journal: "Journal",
+      guide: "Size guide",
+      care: "Silver care",
+      sketch: "Sketch story",
+      contact: "Contact",
+      cart: "Cart",
+      privacy: "Privacy",
+      missing: "404",
+    };
+    for (const [id, title] of Object.entries(routes))
+      route.add(new Option(title, id));
+    route.onchange = () => {
+      frame.src = "index.html#" + route.value;
+      link.href = frame.src;
+    };
+    function fit() {
+      const width = +device.value || box.clientWidth,
+        scale = Math.min(1, box.clientWidth / width);
+      frame.style.width = width + "px";
+      frame.style.height = Math.floor(box.clientHeight / scale) + "px";
+      frame.style.transform = "translateX(-50%) scale(" + scale + ")";
+    }
+    device.onchange = fit;
+    new ResizeObserver(fit).observe(box);
+    fit();
+    frame.onload = () => {
+      try {
+        const w = frame.contentWindow;
+        const update = () => {
+          let id = w.location.hash.slice(1) || "home";
+          route.value = id;
+          link.href = "index.html#" + id;
+        };
+        w.addEventListener("hashchange", update);
+        update();
+      } catch {}
+    };
+  </script>
+</html>
